@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VAR⭐</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <polygon fill="#201329" points="0,6 6,0 28,0 32,4 32,26 26,32 4,32 0,28"/>
+      <polygon fill="#CB91FF" points="5,23 13,7 20,7 12,23"/>
+      <polygon fill="#F9EEFF" points="15,23 21,11 27,11 23,19 27,25 20,25 18,22"/>
+    </svg>
+    <div class="identity"><h1>VAR⭐</h1><span>Code Engine</span></div>
+    <div id="site-status" class="status-badge status-active"><i aria-hidden="true"></i><span id="status-text">Active</span></div>
+  </header>
+
+  <main>
+    <div class="buffer">
+      <div class="buffer-bar">
+        <label for="scratchpad-text">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m6.5 6-4 4 4 4m7-8 4 4-4 4m-2-10-3 12"/></svg>
+          Code Buffer
+        </label>
+        <button class="ghost" id="btn-clear-scratchpad">Clear</button>
+      </div>
+      <textarea id="scratchpad-text" rows="5" placeholder="// Drop or paste snippet..."></textarea>
+      <div class="modes" role="group" aria-label="Insertion mode">
+        <label><input type="radio" name="popup-mode" value="replace" checked><span>Replace All</span></label>
+        <label><input type="radio" name="popup-mode" value="insert"><span>Insert at Cursor</span></label>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="deploy" id="btn-inject-paste">
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15 15 4M6 4h9v9"/></svg>
+        Deploy to Editor
+      </button>
+      <button class="type" id="btn-inject-type">
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4.5" width="17" height="11" rx="2"/><path d="M5 8h1m3 0h1m3 0h1m-8 4h7"/></svg>
+        Simulate Human Typing
+      </button>
+    </div>
+    <div id="popup-toast" class="popup-toast" role="status"></div>
+
+    <div class="utilities">
+      <label class="utility"><span>Unblock Paste &amp; Right-Click</span><input id="toggle-unblock" type="checkbox"><i aria-hidden="true"></i></label>
+      <label class="utility"><span>Bypass Tab Switch Detection</span><input id="toggle-bypass-blur" type="checkbox"><i aria-hidden="true"></i></label>
+    </div>
+
+    <section class="shortcuts" aria-labelledby="shortcut-title">
+      <div class="section-heading">
+        <h2 id="shortcut-title">Keyboard shortcuts</h2>
+        <button class="ghost" id="manage-shortcuts" type="button">Manage shortcuts <span aria-hidden="true">↗</span></button>
+      </div>
+      <dl id="command-shortcuts"></dl>
+    </section>
+  </main>
+  <footer><span>On-page <kbd>Alt/Option+V</kbd> paste · <kbd>Alt/Option+T</kbd> type</span><span>v1.0.2</span></footer>
+  <script src="popup.js"></script>
+</body>
+</html>

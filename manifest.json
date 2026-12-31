@@ -1,0 +1,94 @@
+{
+  "manifest_version": 3,
+  "name": "VAR⭐",
+  "version": "1.0.2",
+  "description": "Enables copy, paste, right-click, and simulated typing in BMSCE LMS (lms.bmsce.in) problem sections and online coding editors.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "VAR⭐",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "clipboardRead",
+    "clipboardWrite",
+    "activeTab",
+    "scripting",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "*://lms.bmsce.in/*",
+    "*://*.bmsce.in/*",
+    "*://*/*",
+    "file:///*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://lms.bmsce.in/*",
+        "*://*.bmsce.in/*",
+        "*://*/*",
+        "file:///*"
+      ],
+      "js": ["content/inject-main.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://lms.bmsce.in/*",
+        "*://*.bmsce.in/*",
+        "*://*/*",
+        "file:///*"
+      ],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "all_frames": true
+    }
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "commands": {
+    "cut": {
+      "suggested_key": { "default": "Alt+Shift+1" },
+      "description": "Cut selection"
+    },
+    "copy": {
+      "suggested_key": { "default": "Alt+Shift+2" },
+      "description": "Copy selection"
+    },
+    "exit-fullscreen": {
+      "suggested_key": { "default": "Alt+Shift+3" },
+      "description": "Exit fullscreen"
+    },
+    "switch-tabs": {
+      "suggested_key": { "default": "Alt+Shift+4" },
+      "description": "Switch to next tab"
+    },
+    "enter-fullscreen": {
+      "description": "Enter fullscreen"
+    },
+    "force-paste": {
+      "description": "Force paste clipboard into editor"
+    },
+    "simulate-typing": {
+      "description": "Simulate typing from clipboard into editor"
+    }
+  }
+}
